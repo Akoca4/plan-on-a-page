@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan-on-a-Page – Kılavuz</title>
+<style>
+  :root { --blue: #231EDC; --navy: #001E55; --light: #EEEEFB; --muted: #5B6770; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1A1A1A; margin: 0; background: #F6F7FB; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; background: #fff; min-height: 100vh; }
+  h1 { color: var(--blue); margin: 0 0 4px; } h2 { color: var(--navy); border-bottom: 2px solid var(--light); padding-bottom: 4px; margin-top: 30px; }
+  h3 { margin: 18px 0 6px; } .muted { color: var(--muted); }
+  ol li, ul li { margin: 4px 0; } code, kbd { background: #F0F2F6; padding: 1px 5px; border-radius: 4px; font-size: 92%; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; } th, td { border: 1px solid #D5DAE0; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--blue); color: #fff; } tr:nth-child(even) td { background: #FAFAFE; }
+  .note { background: var(--light); border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body><main>
+<h1>Plan-on-a-Page – tarayıcı sürümü</h1>
+<p class="muted">Sürüm 20 · Primavera P6 (XER) veya Microsoft Project (XML) → PowerPoint, Excel veya Visio · tamamen tarayıcıda çalışır, VBA ve kurulum gerektirmez</p>
+
+<h2>1  Başlarken</h2>
+<ol>
+  <li><b>0018_Plan_on_page_Browser</b> klasörünü istediğiniz yere koyun (ör. ağ sürücüsü veya OneDrive). <code>css</code>, <code>js</code> ve <code>lib</code> klasörleri dosyanın yanında kalmalıdır.</li>
+  <li><b>PlanOnAPage.html</b> dosyasına çift tıklayın – tarayıcıda açılır (Microsoft Edge, Google Chrome veya Firefox).</li>
+  <li>Hiçbir şey kurulmaz ve internete hiçbir şey gönderilmez: termin planı verileri yalnızca kendi bilgisayarınızdaki tarayıcıda işlenir.</li>
+</ol>
+<div class="note">İpucu: Sayfayı yer imlerine ekleyin. Tarayıcı son ayarları (kaynak, çıktı, gruplama, filtre, kilometre taşları, dil) hatırlar ve bir sonraki yüklemede uygular.</div>
+
+<h2>2  Başlangıçtaki seçimler</h2>
+<table>
+  <tr><th style="width:28%">Soru</th><th>Seçim</th></tr>
+  <tr><td>1. Veriler nereden geliyor?</td><td><b>Primavera P6</b> – XER dosyası (P6’da: Dosya &gt; Dışa Aktar &gt; Primavera PM (XER))<br>
+    <b>Microsoft Project</b> – XML dosyası (MS Project’te: Dosya &gt; Farklı Kaydet &gt; “XML biçimi (*.xml)”). Tarayıcı .mpp dosyasını okuyamaz.</td></tr>
+  <tr><td>2. Plan nerede hazırlanacak?</td><td><b>PowerPoint</b> – 16:9 slaytlar, slayt başına “sayfa başına satır” kadar bant, hepsi standart şekiller<br>
+    <b>Excel</b> – satır ve sütunlardan oluşan tek bir sayfa; her sayfada “(1/2)” başlığı ve zaman ekseni olan A3 sayfalara bölünmüş, ayrıca Bantlar / Kilometre taşları tabloları<br>
+    <b>Visio</b> – PowerPoint’teki gibi A3 çizim sayfaları, hepsi standart Visio şekilleri<br>
+    Tarayıcıdaki önizleme (PNG, SVG, Yazdır / PDF ile) her zaman ek olarak vardır.</td></tr>
+  <tr><td>3. Dosya yükle</td><td>Dosyayı kutuya sürükleyin veya “Dosya seç…” düğmesine tıklayın.</td></tr>
+</table>
+<p><b>Dil:</b> çubuğun sol üstündeki “Dil” açılır listesi – Deutsch, English veya Türkçe. Arayüz, mesajlar ve PowerPoint, Excel ve Visio’daki etiketler (durum, veri tarihi, bant, açıklama, sayfa …) hemen değişir; proje verileri (adlar, kodlar) ve kendi başlığınız olduğu gibi kalır. Seçim hatırlanır.</p>
+<p>Kaynak ve çıktı, üstteki mavi çubukta istenildiği zaman değiştirilebilir. Sağ üstteki mavi düğmenin adı o zaman “PowerPoint oluştur”, “Excel oluştur” veya “Visio oluştur” olur.</p>
+
+<h2>3  Ayarlar – beş sekme</h2>
+<p>Kullanım VBA sürümüyle aynıdır (aynı mantık, aynı şablonlar):</p>
+<table>
+  <tr><th style="width:24%">Sekme</th><th>Burada ne ayarlanır</th></tr>
+  <tr><td>1. Grupla ve Sırala</td><td>P6 “Group and Sort” gibi en fazla 5 düzey (WBS veya kod), “Düzeye kadar”, azalan. Sağda bant listesi: [x] = satır gösterilir; tıklama, Ctrl+tıklama, Shift+tıklama seçer; “aynıları kapalı”, yukarı/aşağı. Sol altta <b>dikey üst grup</b> (solda, ör. Kuzey / Güney): elle atanır veya bir koddan alınır.</td></tr>
+  <tr><td>2. Filtre</td><td>En fazla 8 koşul (alan, koşul, değer), VE/VEYA. Değer kutusuna tıklayın – sağda tüm değerler P6 sırasıyla ve adetle görünür; tıklamak onları alır. “Filtreyi sına” geriye ne kaldığını gösterir.</td></tr>
+  <tr><td>3. Kilometre taşları</td><td>Kaynak (tümü / WBS düğümü altında / kodla), bir kod üzerinden atama, en önemlilerin otomatik seçimi (ID başlangıcı …, satır başına maks., gün olarak aralık, veri tarihinden önceki aylar), toplu satır, simgeler. Liste: [x] = gösterilir, “Not” birinin neden eksik olduğunu söyler; “seçilenleri buraya” ile sabit satır.</td></tr>
+  <tr><td>4. Görünüm</td><td>Başlık, damga (ör. DAHİLİ), dönem, veri tarihi, sayfa başına satır (= PowerPoint slaytı, Excel ve Visio’da A3 sayfa ve önizleme sayfası başına bant), açık/koyu çubuklar, çubukların üstünde <b>zaman ekseni</b> (otomatik, yıllar, yıllar + çeyrekler, yıllar + aylar, yıllar + aylar + günler), Excel için zaman ızgarası (ay / çeyrek). Önizleme her zaman seçilen çıktının sayfalarını veya slaytlarını tam olarak gösterir.</td></tr>
+  <tr><td>5. Önizleme ve Çıktı</td><td>Sayfalar halinde veya hepsi tek sayfada önizleme, yakınlaştırma; <b>PowerPoint oluştur</b>, <b>Excel oluştur</b>, <b>Visio oluştur</b>, PNG, SVG, Yazdır / PDF düğmeleri.</td></tr>
+</table>
+<div class="note"><b>Şablonlar:</b> “Şablonu kaydet” tüm ayarları <code>.poap</code> dosyası olarak indirir, “Şablon yükle…” onu yeniden okur. Eski VBA sürümünün şablonları da çalışır. Denemek için: <code>Beispiel\Beispielprojekt_Logistikzentrum.xer</code> dosyasını, ardından <code>Beispiel\Beispiel_Uebersicht.poap</code> şablonunu yükleyin.</div>
+
+<h2>4  PowerPoint, Excel ve Visio’daki sonuç</h2>
+<p>Dosya tarayıcının İndirilenler klasörüne kaydedilir (ad: <code>PlanOnAPage_&lt;proje&gt;_&lt;tarih&gt;</code>). Üçü de aynı düzeni gösterir: üstte başlık, durum tarihi ve damga, yıllar ve çeyreklerle zaman ekseni, bant başına bir çubuk (veri tarihine kadar koyu, sonrası açık), çubukta kilometre taşı simgeleri ve altında etiketleri, solda dikey üst grup, kırmızı veri tarihi çizgisi, altta açıklama.</p>
+<table>
+  <tr><th style="width:18%">Hedef</th><th>Sonuç</th></tr>
+  <tr><td><b>PowerPoint</b> (.pptx)</td><td>16:9 biçiminde yeni sunu (başlıkta sayfa numarası, ör. “1/4”). Slayt başına en fazla “sayfa başına satır” kadar bant – program, yazı kolay okunacak şekilde bantları otomatik dağıtır. Tüm slaytlar aynı genişlikte ve aynı ölçektedir. İpucu: sayfa başına daha az satır (ör. 12) = daha büyük yazı. Toplu satır ve açıklama son slaytta. Hepsi standart PowerPoint şekilleri ve metin kutularıdır: taşıyın, metni değiştirin, renkleri değiştirin.</td></tr>
+  <tr><td><b>Excel</b> (.xlsx)</td><td>Satır ve sütunlardan oluşan <b>Plan-on-a-Page</b> sayfası: A sütunu üst grup (döndürülmüş), B bant, C/D başlangıç/bitiş, F’den itibaren her ay (veya çeyrek) için bir sütun. Çubuk = hücre rengi, kilometre taşı = not içeren ▲ ◆ ● ■ simgesi (tarih, ID, ad). Her “sayfa başına satır” bant için yatay bir A3 sayfa, hepsi sayfada alt alta ve sayfa sonlarıyla – baskı önizlemesinde tüm sayfalar görünür. Her sayfanın kendi başlığı vardır: PowerPoint’teki gibi “(1/2)” sayfa numaralı başlık, durum tarihi, damga, veri tarihi, zaman ekseni ve bant / başlangıç / bitiş. Sütun genişlikleri her sayfa A3 genişliğini dolduracak şekilde hesaplanır; tüm sayfalar aynı ölçektedir. Toplu satır ve açıklama son sayfada. Ayrıca <b>Bantlar</b> ve <b>Kilometre taşları</b> tabloları.</td></tr>
+  <tr><td><b>Visio</b> (.vsdx)</td><td>Yatay A3 sayfalı yeni çizim (“Sayfa 1 / 2” …), PowerPoint slaytları gibi bölünmüş: her sayfada başlık, durum tarihi, damga, zaman ekseni; toplu satır ve açıklama son sayfada. Tüm sayfalar aynı ölçektedir. Hepsi standart Visio şekilleridir; bir simgenin üzerine gelindiğinde araç ipucu tarih, ID ve adı gösterir.</td></tr>
+</table>
+
+<h2>5  Sık sorulan sorular</h2>
+<table>
+  <tr><th style="width:34%">Sorun</th><th>Çözüm</th></tr>
+  <tr><td>Sayfa boş veya bozuk görünüyor</td><td><code>css</code>, <code>js</code>, <code>lib</code> klasörleri <code>PlanOnAPage.html</code> dosyasının yanında olmalıdır. Edge, Chrome veya Firefox kullanın (Internet Explorer değil).</td></tr>
+  <tr><td>.mpp dosyası yüklenemiyor</td><td>MS Project’te: Dosya &gt; Farklı Kaydet &gt; XML biçimi – sonra .xml dosyasını yükleyin.</td></tr>
+  <tr><td>“Microsoft Project XML dosyası değil”</td><td>XML, MS Project’ten gelmiyor (ör. P6 XML). P6 için XER kullanın.</td></tr>
+  <tr><td>Büyük XER (50 MB) yavaş yükleniyor</td><td>Okuma birkaç saniye sürer – “Lütfen bekleyin” penceresini bekleyin.</td></tr>
+  <tr><td>Çok fazla kilometre taşı</td><td>Sekme 3: “ID başlangıcı”nı daraltın, “maks./satır” ve “Aralık (gün)” ayarlayın, “otomatik seç”.</td></tr>
+  <tr><td>Visio açılışta hata veriyor</td><td>Lütfen bildirin. O zamana kadar: önizlemede “SVG” kaydedin ve Visio’da Dosya &gt; Aç ile SVG dosyasını açın – bu şekilde de düzenlenebilir şekiller oluşur.</td></tr>
+  <tr><td>Son ayarlar kayboldu</td><td>Tarayıcıda saklanır (tarayıcı ve bilgisayar başına). Başka bilgisayarlar için: “Şablonu kaydet” ve .poap dosyasını iletin.</td></tr>
+</table>
+<p class="muted">Dahil edilen kitaplık: <code>lib/</code> içinde JSZip ile PptxGenJS (MIT lisansı) – PowerPoint dosyasını oluşturur, Excel ve Visio dosyalarını paketler.</p>
+</main></body></html>

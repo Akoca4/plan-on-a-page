@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan-on-a-Page – Guide</title>
+<style>
+  :root { --blue: #231EDC; --navy: #001E55; --light: #EEEEFB; --muted: #5B6770; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1A1A1A; margin: 0; background: #F6F7FB; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; background: #fff; min-height: 100vh; }
+  h1 { color: var(--blue); margin: 0 0 4px; } h2 { color: var(--navy); border-bottom: 2px solid var(--light); padding-bottom: 4px; margin-top: 30px; }
+  h3 { margin: 18px 0 6px; } .muted { color: var(--muted); }
+  ol li, ul li { margin: 4px 0; } code, kbd { background: #F0F2F6; padding: 1px 5px; border-radius: 4px; font-size: 92%; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; } th, td { border: 1px solid #D5DAE0; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--blue); color: #fff; } tr:nth-child(even) td { background: #FAFAFE; }
+  .note { background: var(--light); border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body><main>
+<h1>Plan-on-a-Page – browser version</h1>
+<p class="muted">Version 20 · Primavera P6 (XER) or Microsoft Project (XML) → PowerPoint, Excel or Visio · runs entirely in the browser, without VBA and without installation</p>
+
+<h2>1  Getting started</h2>
+<ol>
+  <li>Put the folder <b>0018_Plan_on_page_Browser</b> anywhere (e.g. on a network drive or in OneDrive). The folders <code>css</code>, <code>js</code> and <code>lib</code> must stay next to the file.</li>
+  <li>Double-click <b>PlanOnAPage.html</b> – it opens in the browser (Microsoft Edge, Google Chrome or Firefox).</li>
+  <li>Nothing is installed and nothing is sent to the internet: the schedule data is processed only in the browser on your own computer.</li>
+</ol>
+<div class="note">Tip: bookmark the page. The browser remembers the last settings (source, output, grouping, filter, milestones, language) and applies them the next time you load data.</div>
+
+<h2>2  Choices at the start</h2>
+<table>
+  <tr><th style="width:28%">Question</th><th>Choice</th></tr>
+  <tr><td>1. Where does the data come from?</td><td><b>Primavera P6</b> – XER file (in P6: File &gt; Export &gt; Primavera PM (XER))<br>
+    <b>Microsoft Project</b> – XML file (in MS Project: File &gt; Save As &gt; “XML format (*.xml)”). A browser cannot read an .mpp file.</td></tr>
+  <tr><td>2. Where should the plan be prepared?</td><td><b>PowerPoint</b> – 16:9 slides, “rows per page” bands per slide, all standard shapes<br>
+    <b>Excel</b> – one sheet in rows and columns, split into A3 pages with title “(1/2)” and time scale on every page, plus the tables Bands / Milestones<br>
+    <b>Visio</b> – A3 drawing pages as in PowerPoint, all standard Visio shapes<br>
+    The preview in the browser (with PNG, SVG, Print / PDF) is always available as well.</td></tr>
+  <tr><td>3. Load file</td><td>Drag the file into the box or click “Choose file…”.</td></tr>
+</table>
+<p><b>Language:</b> the drop-down list “Language” at the top left of the bar – Deutsch, English or Türkçe. The interface, messages and the labels in PowerPoint, Excel and Visio (as of, data date, band, legend, page …) switch immediately; the project data (names, codes) and your own title stay as they are. The choice is remembered.</p>
+<p>Source and output can be changed at any time in the blue bar at the top. The blue button at the top right is then called “Create PowerPoint”, “Create Excel” or “Create Visio”.</p>
+
+<h2>3  Settings – five tabs</h2>
+<p>Operation is the same as in the VBA version (same logic, same templates):</p>
+<table>
+  <tr><th style="width:24%">Tab</th><th>What is set here</th></tr>
+  <tr><td>1. Group &amp; Sort</td><td>Up to 5 levels like P6 “Group and Sort” (WBS or code), “To level”, descending. On the right the band list: [x] = row is shown; click, Ctrl+click, Shift+click selects; “same off”, up/down. Bottom left the <b>vertical group</b> (on the left, e.g. North / South): assign manually or from a code.</td></tr>
+  <tr><td>2. Filter</td><td>Up to 8 conditions (field, condition, value), AND/OR. Click into the value box – all values appear on the right in P6 order with count; clicking takes them over. “Test filter” shows what remains.</td></tr>
+  <tr><td>3. Milestones</td><td>Source (all / under WBS node / with code), assignment via a code, automatic selection of the most important ones (ID starts with …, max. per row, spacing in days, months before data date), summary row, symbols. List: [x] = shown, “Note” says why one is missing; fixed row via “selected to here”.</td></tr>
+  <tr><td>4. Layout</td><td>Title, stamp (e.g. INTERNAL), period, data date, rows per page (= bands per PowerPoint slide, per A3 page in Excel and Visio and per preview page), bars light/dark, <b>time scale</b> above the bars (automatic, years, years + quarters, years + months, years + months + days), time grid for Excel (month / quarter). The preview always shows exactly the pages or slides of the chosen output.</td></tr>
+  <tr><td>5. Preview &amp; Output</td><td>Preview as pages or everything on one page, zoom; buttons <b>Create PowerPoint</b>, <b>Create Excel</b>, <b>Create Visio</b>, PNG, SVG, Print / PDF.</td></tr>
+</table>
+<div class="note"><b>Templates:</b> “Save template” downloads all settings as a <code>.poap</code> file, “Load template…” reads it back in. Templates of the older VBA version work as well. To try it out: load <code>Beispiel\Beispielprojekt_Logistikzentrum.xer</code>, then <code>Beispiel\Beispiel_Uebersicht.poap</code> as template.</div>
+
+<h2>4  Result in PowerPoint, Excel and Visio</h2>
+<p>The file is saved in the browser’s downloads folder (name: <code>PlanOnAPage_&lt;project&gt;_&lt;date&gt;</code>). All three show the same layout: title, as-of date and stamp at the top, time scale with years and quarters, one bar per band (dark up to the data date, light afterwards), milestone symbols in the bar with labels below, vertical group on the left, red data-date line, legend at the bottom.</p>
+<table>
+  <tr><th style="width:18%">Target</th><th>Result</th></tr>
+  <tr><td><b>PowerPoint</b> (.pptx)</td><td>New 16:9 presentation (page number in the title, e.g. “1/4”). At most “rows per page” bands per slide – the program spreads the bands automatically so that the text stays easy to read. All slides have the same width and scale. Tip: fewer rows per page (e.g. 12) = larger text. Summary row and legend on the last slide. Everything is standard PowerPoint shapes and text boxes: move, edit text, change colours.</td></tr>
+  <tr><td><b>Excel</b> (.xlsx)</td><td>Sheet <b>Plan-on-a-Page</b> in rows and columns: column A group (rotated), B band, C/D start/finish, from F one column per month (or quarter). Bar = cell colour, milestone = symbol ▲ ◆ ● ■ with comment (date, ID, name). One landscape A3 page per “rows per page” bands, all on the sheet one below the other with page breaks – all pages are visible in the print preview. Each page has its own header: title with page number “(1/2)” as in PowerPoint, as-of date, stamp, data date, time scale and band / start / finish. Column widths are calculated so that each page fills the A3 width; all pages at the same scale. Summary row and legend on the last page. Plus the tables <b>Bands</b> and <b>Milestones</b>.</td></tr>
+  <tr><td><b>Visio</b> (.vsdx)</td><td>New drawing with landscape A3 pages (“Page 1 of 2” …), split like the PowerPoint slides: per page title, as-of date, stamp, time scale; summary row and legend on the last page. All pages at the same scale. Everything is standard Visio shapes; hovering over a symbol shows date, ID and name in the tooltip.</td></tr>
+</table>
+
+<h2>5  FAQ</h2>
+<table>
+  <tr><th style="width:34%">Problem</th><th>Solution</th></tr>
+  <tr><td>The page looks empty or broken</td><td>The folders <code>css</code>, <code>js</code>, <code>lib</code> must be next to <code>PlanOnAPage.html</code>. Use Edge, Chrome or Firefox (not Internet Explorer).</td></tr>
+  <tr><td>.mpp file cannot be loaded</td><td>In MS Project: File &gt; Save As &gt; XML format – then load the .xml.</td></tr>
+  <tr><td>“Not a Microsoft Project XML file”</td><td>The XML does not come from MS Project (e.g. P6 XML). For P6 use the XER.</td></tr>
+  <tr><td>Large XER (50 MB) loads slowly</td><td>Reading takes a few seconds – wait for the “Please wait” window.</td></tr>
+  <tr><td>Too many milestones</td><td>Tab 3: restrict “ID starts with”, set “max./row” and “Spacing (days)”, “select automatically”.</td></tr>
+  <tr><td>Visio reports an error when opening</td><td>Please report it. Until then: save “SVG” in the preview and open the SVG file in Visio via File &gt; Open – this also gives editable shapes.</td></tr>
+  <tr><td>Last settings are gone</td><td>They are stored in the browser (per browser and computer). For other computers: “Save template” and pass on the .poap.</td></tr>
+</table>
+<p class="muted">Included library: PptxGenJS with JSZip (MIT licence) in <code>lib/</code> – creates the PowerPoint file and packs the Excel and Visio files.</p>
+</main></body></html>

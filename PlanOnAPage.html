@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan-on-a-Page</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Plan-on-a-Page <span>Browser-Version 20</span></div>
+  <div class="topinfo" id="topInfo">Noch keine Daten geladen.</div>
+  <div class="topbtns">
+    <label class="lbl">Sprache <select id="selLang" title="Sprache / Language / Dil"></select></label>
+    <label class="lbl">Quelle <select id="selSource"><option value="0">Primavera P6 (XER)</option><option value="1">Microsoft Project (XML)</option></select></label>
+    <label class="lbl">Ausgabe <select id="selTarget"><option value="0">PowerPoint</option><option value="1">Excel</option><option value="2">Visio</option></select></label>
+    <button id="btnLoad" class="btn">Daten laden…</button>
+    <button id="btnTplLoad" class="btn">Vorlage laden…</button>
+    <button id="btnTplSave" class="btn">Vorlage speichern</button>
+    <button id="btnCreate" class="btn primary">Excel erstellen</button>
+    <a class="btn" id="lnkHelp" href="Anleitung.html" target="_blank">Hilfe</a>
+  </div>
+  <input type="file" id="fileData" accept=".xer,.xml,.mpp" hidden>
+  <input type="file" id="fileTpl" accept=".poap,.txt" hidden>
+</header>
+
+<!-- ======================= START ======================= -->
+<section id="start" class="start">
+  <div class="startbox">
+    <h1>Plan-on-a-Page aus Primavera P6 oder Microsoft Project</h1>
+    <p class="muted">Alles läuft hier im Browser – die Daten verlassen den Rechner nicht.</p>
+    <div class="step" id="stepSrc">
+      <h2><span class="num">1</span> Woher kommen die Terminplandaten?</h2>
+      <div class="cards">
+        <button class="card" data-src="0"><b>Primavera P6</b><span>XER-Datei (Datei &gt; Exportieren &gt; XER)</span></button>
+        <button class="card" data-src="1"><b>Microsoft Project</b><span>XML-Datei (Speichern unter &gt; XML-Format)</span></button>
+      </div>
+    </div>
+    <div class="step" id="stepTgt">
+      <h2><span class="num">2</span> Wo soll der Plan vorbereitet werden?</h2>
+      <div class="cards">
+        <button class="card" data-tgt="0"><b>PowerPoint</b><span>Folien 16:9, alle gleich aufgebaut, je Folie „Zeilen je Seite“ Bänder</span></button>
+        <button class="card" data-tgt="1"><b>Excel</b><span>Zeilen und Spalten, je „Zeilen je Seite“ Bänder eine A3-Seite mit Titel, + Tabellen</span></button>
+        <button class="card" data-tgt="2"><b>Visio</b><span>A3-Zeichnungsseiten wie in PowerPoint, normale Visio-Formen</span></button>
+      </div>
+    </div>
+    <div class="step" id="stepFile">
+      <h2><span class="num">3</span> Datei laden</h2>
+      <div class="drop" id="drop">Datei hierher ziehen oder <button class="btn primary" id="btnLoad2">Datei auswählen…</button>
+        <div class="muted small" id="dropHint">XER-Datei aus Primavera P6</div></div>
+    </div>
+    <p class="muted small" id="lastUsed"></p>
+  </div>
+</section>
+
+<!-- ======================= ARBEIT ======================= -->
+<section id="work" class="work hidden">
+  <nav class="tabs" id="tabs">
+    <button data-tab="0" class="on">1. Gruppieren &amp; Sortieren</button>
+    <button data-tab="1">2. Filter</button>
+    <button data-tab="2">3. Meilensteine</button>
+    <button data-tab="3">4. Darstellung</button>
+    <button data-tab="4">5. Vorschau &amp; Ausgabe</button>
+  </nav>
+
+  <!-- 1 Gruppieren -->
+  <div class="pane" data-pane="0">
+    <div class="cols2">
+      <div class="left">
+        <h3>Gruppieren nach <span class="muted small">(wie P6 „Group and Sort“: oberste Zeile = oberste Gruppierung)</span></h3>
+        <table class="lv" id="lvTable"><thead><tr><th>Ebene</th><th>Gruppieren nach</th><th>Bis Ebene</th><th>absteigend</th></tr></thead><tbody></tbody></table>
+        <div class="chk">
+          <label><input type="checkbox" id="optAlpha"> Bänder alphabetisch sortieren (aus = Reihenfolge wie in P6)</label>
+          <label><input type="checkbox" id="optShowId"> ID / Code anzeigen</label>
+          <label><input type="checkbox" id="optShowName"> Name / Beschreibung anzeigen</label>
+          <label><input type="checkbox" id="optHideNoVal"> Bänder ohne Wert ausblenden</label>
+          <label><input type="checkbox" id="optMsUp"> Meilensteine ausgeblendeter Bänder im übergeordneten Band zeigen</label>
+          <label><input type="checkbox" id="optMsRows"> Bänder, die nur Meilensteine enthalten, als eigene Zeile zeigen</label>
+        </div>
+        <button class="btn primary" id="btnApply">Gruppierung anwenden</button>
+        <div class="box">
+          <h4>Obergruppe senkrecht links <span class="muted small">(z. B. Nord / Süd)</span></h4>
+          <select id="selVGrp"></select>
+          <div class="row"><input id="txtVGrp" placeholder="Name, z. B. Süd"><button class="btn" id="btnVGrpSet">markierten Bändern zuweisen</button><button class="btn" id="btnVGrpDel">Zuweisung entfernen</button></div>
+        </div>
+        <p class="muted small">[x] = Band wird gezeigt. Klick, Strg+Klick, Umschalt+Klick markiert; Leertaste oder Doppelklick schaltet um.</p>
+      </div>
+      <div class="right">
+        <div class="listhead"><b>Bänder</b> <span class="muted small" id="treeInfo"></span></div>
+        <div class="gridwrap"><table class="grid" id="treeGrid"><thead><tr><th class="cx">[x]</th><th>Band</th><th>Anfang</th><th>Ende</th><th class="nr">Anz.</th><th>Obergruppe</th></tr></thead><tbody></tbody></table></div>
+        <div class="btnrow">
+          <button class="btn sm" data-tr="all">alle</button><button class="btn sm" data-tr="none">keine</button>
+          <button class="btn sm" data-tr="on">markierte an</button><button class="btn sm" data-tr="off">markierte aus</button>
+          <button class="btn sm" data-tr="sameoff">gleiche aus</button><button class="btn sm" data-tr="sameon">gleiche an</button>
+          <span class="sep"></span>
+          <button class="btn sm" data-tr="top">Anfang</button><button class="btn sm" data-tr="up">hoch</button><button class="btn sm" data-tr="down">runter</button><button class="btn sm" data-tr="bottom">Ende</button>
+          <button class="btn sm" data-tr="reset">Reihenfolge zurück</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 Filter -->
+  <div class="pane hidden" data-pane="1">
+    <div class="cols2">
+      <div class="left">
+        <div class="row">
+          <label><input type="checkbox" id="fltOn"> Filter aktiv</label>
+          <select id="fltAny"><option value="0">alle Bedingungen erfüllt (UND)</option><option value="1">mindestens eine erfüllt (ODER)</option></select>
+          <label><input type="checkbox" id="fltMs"> auch auf Meilensteine anwenden</label>
+        </div>
+        <table class="flt" id="fltTable"><thead><tr><th>Nr</th><th>Feld (Parameter)</th><th>Bedingung</th><th>Wert(e) – mehrere mit ; trennen</th></tr></thead><tbody></tbody></table>
+        <div class="row"><button class="btn primary" id="btnFltTest">Filter prüfen</button><button class="btn" id="btnFltClear">Filter leeren</button><span id="fltInfo" class="info"></span></div>
+        <p class="muted small">Wie in P6: nur Aktivitäten, die den Filter erfüllen, kommen in den Plan. Feld wählen, ins Wertfeld klicken – rechts erscheinen alle vorhandenen Werte (P6-Reihenfolge, mit Anzahl).</p>
+      </div>
+      <div class="right">
+        <div class="listhead"><b id="fvHead">Werte</b> <input id="fvFind" placeholder="Suche" class="search"></div>
+        <div class="gridwrap"><table class="grid" id="fvGrid"><thead><tr><th class="cx">[x]</th><th data-sort="nr" class="nr">Nr</th><th data-sort="key">Wert</th><th data-sort="desc">Beschreibung</th><th data-sort="count" class="nr">Anz.</th></tr></thead><tbody></tbody></table></div>
+        <button class="btn sm" id="btnFvClear">Häkchen löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Meilensteine -->
+  <div class="pane hidden" data-pane="2">
+    <div class="msopts">
+      <div class="fields">
+        <label>Quelle <select id="msSrc"><option value="0">keine Meilensteine</option><option value="1">alle Meilensteine</option><option value="2">unter WBS-Knoten (Name enthält Filter)</option><option value="3">mit Activity Code (Filter = genauer Wert, * = beginnt mit)</option></select></label>
+        <label>Code-Typ <select id="msCode"></select></label>
+        <label>Filter <input id="msFilter"></label>
+        <label>Zuordnung <select id="msAssign"></select></label>
+        <label>ID beginnt <input id="msIdPrefix" placeholder="z. B. MS-MS-Bericht; MS-Vorhaben"></label>
+        <div class="row3"><label>max./Zeile <input id="msMaxRow" type="number" min="0"></label><label>Abstand (Tage) <input id="msGap" type="number" min="0"></label><label>Monate vor Stichtag <input id="msPast" type="number" min="-1"></label></div>
+      </div>
+      <div class="fields">
+        <label><input type="checkbox" id="msNoDup"> Dubletten weglassen</label>
+        <label><input type="checkbox" id="msLabels"> Meilensteine unter dem Balken beschriften</label>
+        <label><input type="checkbox" id="msClean"> Beschriftung kürzen (Kennungen entfernen)</label>
+        <label><input type="checkbox" id="msRest"> Meilensteine ohne Zuordnung unten in Sammelzeile</label>
+        <label>Symbole <select id="symMode"><option value="0">einheitlich</option><option value="1">je Wert eines Activity Codes</option><option value="2">nach Namensmuster</option></select></label>
+        <label>Sym.-Code <select id="symCode"></select></label>
+        <label>Muster <input id="symPat"></label>
+      </div>
+    </div>
+    <div class="row"><button class="btn primary" id="btnMsLoad">Liste laden / aktualisieren</button><button class="btn" id="btnMsAuto">automatisch wählen</button>
+      <input id="msFind" class="search" placeholder="Suche (Name oder ID)"><button class="btn sm" id="btnMsFindOn">Treffer anhaken</button><button class="btn sm" id="btnMsFindOff">Treffer abhaken</button>
+      <span id="msInfo" class="info"></span></div>
+    <div class="gridwrap tall"><table class="grid" id="msGrid"><thead><tr><th class="cx" data-sort="chk">[x]</th><th data-sort="date">Datum</th><th data-sort="id">Aktivitäts-ID</th><th data-sort="name">Name</th><th data-sort="row">Zeile im Plan</th><th data-sort="stat">Status</th><th data-sort="why">Hinweis</th></tr></thead><tbody></tbody></table></div>
+    <div class="row"><button class="btn sm" data-ms="all">alle [x]</button><button class="btn sm" data-ms="none">keine</button><button class="btn sm" data-ms="on">markierte [x]</button><button class="btn sm" data-ms="off">markierte [ ]</button>
+      <span class="sep"></span>Zeile <select id="msRowSel"></select><button class="btn sm" id="btnMsPlace">markierte hierhin</button><button class="btn sm" id="btnMsAutoRow">automatisch</button></div>
+  </div>
+
+  <!-- 4 Darstellung -->
+  <div class="pane hidden" data-pane="3">
+    <div class="form">
+      <label>Titel <input id="dTitle" class="wide"></label>
+      <label>Stempel <input id="dClass" placeholder="z. B. INTERN"></label>
+      <label>Zeitraum von <input id="dFrom" type="number" placeholder="automatisch"> bis <input id="dTo" type="number" placeholder="automatisch"></label>
+      <label>Stichtag <input id="dDD" placeholder="TT.MM.JJJJ – leer = Data Date / Statusdatum"></label>
+      <label>Zeilen je Seite <input id="dMax" type="number" min="5"> <span class="muted small">(Bänder je PowerPoint-Folie, je A3-Seite in Excel und Visio und je Vorschau-Seite)</span></label>
+      <label><input type="checkbox" id="dSplit"> Balken dunkel bis Stichtag, hell danach</label>
+      <label><input type="checkbox" id="dHideOld"> Bänder ohne Aktivität im Zeitraum ausblenden</label>
+      <label>Zeitachse <select id="dScale"><option value="0">automatisch</option><option value="1">Jahre</option><option value="2">Jahre + Quartale</option><option value="3">Jahre + Monate</option><option value="4">Jahre + Monate + Tage</option></select> <span class="muted small">(Überschrift über den Balken)</span></label>
+      <label>Zeitraster (Excel) <select id="dGrid"><option value="0">Monat</option><option value="1">Quartal</option><option value="2">automatisch (mehr als 8 Jahre = Quartal)</option></select></label>
+    </div>
+  </div>
+
+  <!-- 5 Vorschau & Ausgabe -->
+  <div class="pane hidden" data-pane="4">
+    <div class="row">
+      <button class="btn" id="btnPrev">Vorschau aktualisieren</button>
+      <select id="pvMode"><option value="pages">Seiten (Zeilen je Seite)</option><option value="one">alles auf einer Seite</option></select>
+      <button class="btn sm" id="pgPrev">&lt; vorige</button><select id="pgSel"></select><button class="btn sm" id="pgNext">nächste &gt;</button>
+      <label class="small">Zoom <input type="range" id="pvZoom" min="40" max="200" value="90"></label>
+      <span class="sep"></span>
+      <button class="btn" id="btnPpt">PowerPoint erstellen</button>
+      <button class="btn" id="btnXl">Excel erstellen</button>
+      <button class="btn" id="btnVs">Visio erstellen</button>
+      <button class="btn sm" id="btnPng">PNG</button><button class="btn sm" id="btnSvg">SVG</button><button class="btn sm" id="btnPrint">Drucken / PDF</button>
+    </div>
+    <div class="info" id="pvInfo"></div>
+    <div class="preview" id="preview"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<div id="busy" class="busy hidden"><div>Bitte warten …</div></div>
+
+<script src="js/i18n.js"></script>
+<script src="lib/pptxgen.bundle.js"></script>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/export.js"></script>
+<script src="js/office.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

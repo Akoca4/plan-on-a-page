@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan-on-a-Page – Anleitung</title>
+<style>
+  :root { --blue: #231EDC; --navy: #001E55; --light: #EEEEFB; --muted: #5B6770; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1A1A1A; margin: 0; background: #F6F7FB; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; background: #fff; min-height: 100vh; }
+  h1 { color: var(--blue); margin: 0 0 4px; } h2 { color: var(--navy); border-bottom: 2px solid var(--light); padding-bottom: 4px; margin-top: 30px; }
+  h3 { margin: 18px 0 6px; } .muted { color: var(--muted); }
+  ol li, ul li { margin: 4px 0; } code, kbd { background: #F0F2F6; padding: 1px 5px; border-radius: 4px; font-size: 92%; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; } th, td { border: 1px solid #D5DAE0; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--blue); color: #fff; } tr:nth-child(even) td { background: #FAFAFE; }
+  .note { background: var(--light); border-left: 4px solid var(--blue); padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body><main>
+<h1>Plan-on-a-Page – Browser-Version</h1>
+<p class="muted">Version 20 · Primavera P6 (XER) oder Microsoft Project (XML) → PowerPoint, Excel oder Visio · läuft komplett im Browser, ohne VBA und ohne Installation</p>
+
+<h2>1  Starten</h2>
+<ol>
+  <li>Den Ordner <b>0018_Plan_on_page_Browser</b> irgendwo ablegen (z. B. auf dem Laufwerk oder im OneDrive). Die Ordner <code>css</code>, <code>js</code> und <code>lib</code> müssen neben der Datei bleiben.</li>
+  <li><b>PlanOnAPage.html</b> doppelklicken – sie öffnet sich im Browser (Microsoft Edge, Google Chrome oder Firefox).</li>
+  <li>Es wird nichts installiert und nichts ins Internet geschickt: die Terminplandaten werden nur im Browser auf dem eigenen Rechner verarbeitet.</li>
+</ol>
+<div class="note">Tipp: Die Seite als Favorit speichern. Der Browser merkt sich die letzte Einstellung (Quelle, Ausgabe, Gruppierung, Filter, Meilensteine) und übernimmt sie beim nächsten Laden.</div>
+
+<h2>2  Auswahl beim Start</h2>
+<table>
+  <tr><th style="width:28%">Frage</th><th>Auswahl</th></tr>
+  <tr><td>1. Woher kommen die Daten?</td><td><b>Primavera P6</b> – XER-Datei (in P6: Datei &gt; Exportieren &gt; Primavera PM (XER))<br>
+    <b>Microsoft Project</b> – XML-Datei (in MS Project: Datei &gt; Speichern unter &gt; „XML-Format (*.xml)“). Eine .mpp kann ein Browser nicht lesen.</td></tr>
+  <tr><td>2. Wo soll der Plan vorbereitet werden?</td><td><b>PowerPoint</b> – Folien 16:9, je Folie „Zeilen je Seite“ Bänder, alles normale Formen<br>
+    <b>Excel</b> – ein Blatt in Zeilen und Spalten, aufgeteilt in A3-Seiten mit Titel „(1/2)“ und Zeitachse auf jeder Seite, plus Tabellen Bänder / Meilensteine<br>
+    <b>Visio</b> – A3-Zeichnungsseiten wie in PowerPoint, alles normale Visio-Formen<br>
+    Die Vorschau im Browser (mit PNG, SVG, Drucken / PDF) gibt es immer zusätzlich.</td></tr>
+  <tr><td>3. Datei laden</td><td>Datei in das Feld ziehen oder „Datei auswählen…“ klicken.</td></tr>
+</table>
+<p><b>Sprache:</b> oben links in der Leiste die Klappliste „Sprache“ – Deutsch, English oder Türkçe. Oberfläche, Meldungen und die Beschriftungen in PowerPoint, Excel und Visio (Stand, Stichtag, Band, Legende, Seite …) wechseln sofort; die Projektdaten (Namen, Codes) und der eigene Titel bleiben, wie sie sind. Die Wahl wird gemerkt.</p>
+<p>Quelle und Ausgabe können jederzeit oben in der blauen Leiste gewechselt werden. Der blaue Knopf oben rechts heißt dann „PowerPoint erstellen“, „Excel erstellen“ bzw. „Visio erstellen“.</p>
+
+<h2>3  Einstellen – fünf Registerkarten</h2>
+<p>Die Bedienung entspricht der VBA-Version (gleiche Logik, gleiche Vorlagen):</p>
+<table>
+  <tr><th style="width:24%">Registerkarte</th><th>Was hier eingestellt wird</th></tr>
+  <tr><td>1. Gruppieren &amp; Sortieren</td><td>Bis zu 5 Ebenen wie P6 „Group and Sort“ (WBS oder Code), „Bis Ebene“, absteigend. Rechts die Bänderliste: [x] = Zeile wird gezeigt; Klick, Strg+Klick, Umschalt+Klick markiert; „gleiche aus“, hoch/runter. Unten links die <b>Obergruppe</b> (senkrecht links, z. B. Nord / Süd): von Hand zuweisen oder aus einem Code.</td></tr>
+  <tr><td>2. Filter</td><td>Bis zu 8 Bedingungen (Feld, Bedingung, Wert), UND/ODER. Ins Wertfeld klicken – rechts erscheinen alle Werte in P6-Reihenfolge mit Anzahl; anklicken übernimmt sie. „Filter prüfen“ zeigt, was übrig bleibt.</td></tr>
+  <tr><td>3. Meilensteine</td><td>Quelle (alle / unter WBS-Knoten / mit Code), Zuordnung über einen Code, automatische Auswahl der wichtigsten (ID beginnt mit …, max. je Zeile, Abstand in Tagen, Monate vor Stichtag), Sammelzeile, Symbole. Liste: [x] = wird gezeigt, „Hinweis“ sagt, warum einer fehlt; feste Zeile über „markierte hierhin“.</td></tr>
+  <tr><td>4. Darstellung</td><td>Titel, Stempel (z. B. INTERN), Zeitraum, Stichtag, Zeilen je Seite (= Bänder je PowerPoint-Folie, je A3-Seite in Excel und Visio und je Vorschau-Seite), Balken hell/dunkel, <b>Zeitachse</b> über den Balken (automatisch, Jahre, Jahre + Quartale, Jahre + Monate, Jahre + Monate + Tage), Zeitraster für Excel (Monat / Quartal). Die Vorschau zeigt immer genau die Seiten bzw. Folien des gewählten Ziels.</td></tr>
+  <tr><td>5. Vorschau &amp; Ausgabe</td><td>Vorschau als Seiten oder alles auf einer Seite, Zoom; Knöpfe <b>PowerPoint erstellen</b>, <b>Excel erstellen</b>, <b>Visio erstellen</b>, PNG, SVG, Drucken / PDF.</td></tr>
+</table>
+<div class="note"><b>Vorlagen:</b> „Vorlage speichern“ lädt die komplette Einstellung als <code>.poap</code>-Datei herunter, „Vorlage laden…“ liest sie wieder ein. Vorlagen der älteren VBA-Version funktionieren ebenfalls. Zum Ausprobieren: <code>Beispiel\Beispielprojekt_Logistikzentrum.xer</code> laden, dann <code>Beispiel\Beispiel_Uebersicht.poap</code> als Vorlage laden.</div>
+
+<h2>4  Ergebnis in PowerPoint, Excel und Visio</h2>
+<p>Die Datei landet im Download-Ordner des Browsers (Name: <code>PlanOnAPage_&lt;Projekt&gt;_&lt;Datum&gt;</code>). Alle drei zeigen den gleichen Aufbau: Titel, Stand und Stempel oben, Zeitachse mit Jahren und Quartalen, je Band ein Balken (dunkel bis Stichtag, hell danach), Meilenstein-Symbole im Balken mit Beschriftung darunter, Obergruppe senkrecht links, rote Stichtagslinie, Legende unten.</p>
+<table>
+  <tr><th style="width:18%">Ziel</th><th>Ergebnis</th></tr>
+  <tr><td><b>PowerPoint</b> (.pptx)</td><td>Neue Präsentation im Format 16:9 (Seitenzahl im Titel, z. B. „1/4“). Je Folie höchstens „Zeilen je Seite“ Bänder – das Programm verteilt die Bänder automatisch so, dass die Schrift gut lesbar bleibt. Alle Folien sind gleich breit und im gleichen Maßstab aufgebaut. Tipp: weniger Zeilen je Seite (z. B. 12) = größere Schrift. Sammelzeile und Legende auf der letzten Folie. Alles sind normale PowerPoint-Formen und Textfelder: verschieben, Text ändern, Farben ändern.</td></tr>
+  <tr><td><b>Excel</b> (.xlsx)</td><td>Blatt <b>Plan-on-a-Page</b> in Zeilen und Spalten: Spalte A Obergruppe (gedreht), B Band, C/D Anfang/Ende, ab F je Monat (oder Quartal) eine Spalte. Balken = Zellfarbe, Meilenstein = Symbol ▲ ◆ ● ■ mit Notiz (Datum, ID, Name). Je „Zeilen je Seite“ Bänder eine A3-Seite quer, alle auf dem Blatt untereinander mit Seitenumbruch – in der Druckvorschau sind alle Seiten zu sehen. Jede Seite hat ihren eigenen Kopf: Titel mit Seitenzahl „(1/2)“ wie in PowerPoint, Stand, Stempel, Stichtag, Zeitachse und Band / Anfang / Ende. Die Spaltenbreiten werden so berechnet, dass jede Seite die A3-Breite ausfüllt; alle Seiten im gleichen Maßstab. Sammelzeile und Legende auf der letzten Seite. Dazu die Tabellen <b>Bänder</b> und <b>Meilensteine</b>.</td></tr>
+  <tr><td><b>Visio</b> (.vsdx)</td><td>Neue Zeichnung mit A3-Seiten quer („Seite 1 von 2“ …), aufgeteilt wie die PowerPoint-Folien: je Seite Titel, Stand, Stempel, Zeitachse; Sammelzeile und Legende auf der letzten Seite. Alle Seiten im gleichen Maßstab. Alles sind normale Visio-Formen; beim Darüberfahren über ein Symbol zeigt die QuickInfo Datum, ID und Name.</td></tr>
+</table>
+
+<h2>5  Häufige Fragen</h2>
+<table>
+  <tr><th style="width:34%">Problem</th><th>Lösung</th></tr>
+  <tr><td>Die Seite sieht leer oder kaputt aus</td><td>Die Ordner <code>css</code>, <code>js</code>, <code>lib</code> müssen neben <code>PlanOnAPage.html</code> liegen. Edge, Chrome oder Firefox verwenden (nicht Internet Explorer).</td></tr>
+  <tr><td>.mpp-Datei lässt sich nicht laden</td><td>In MS Project: Datei &gt; Speichern unter &gt; XML-Format – dann die .xml laden.</td></tr>
+  <tr><td>„Keine Microsoft-Project-XML-Datei“</td><td>Die XML stammt nicht aus MS Project (z. B. P6-XML). Für P6 die XER nehmen.</td></tr>
+  <tr><td>Große XER (50 MB) lädt langsam</td><td>Das Einlesen dauert einige Sekunden – das Fenster „Bitte warten“ abwarten.</td></tr>
+  <tr><td>Zu viele Meilensteine</td><td>Registerkarte 3: „ID beginnt“ einschränken, „max./Zeile“ und „Abstand (Tage)“ setzen, „automatisch wählen“.</td></tr>
+  <tr><td>Visio meldet einen Fehler beim Öffnen</td><td>Bitte melden. Bis dahin: in der Vorschau „SVG“ speichern und in Visio über Datei &gt; Öffnen die SVG-Datei öffnen – auch so entstehen bearbeitbare Formen.</td></tr>
+  <tr><td>Letzte Einstellung ist weg</td><td>Sie wird im Browser gespeichert (je Browser und Rechner). Für andere Rechner: „Vorlage speichern“ und die .poap mitgeben.</td></tr>
+</table>
+<p class="muted">Enthaltene Bibliothek: PptxGenJS mit JSZip (MIT-Lizenz) in <code>lib/</code> – erzeugt die PowerPoint-Datei und packt die Excel- und Visio-Dateien.</p>
+</main></body></html>
