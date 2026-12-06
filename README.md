@@ -17,6 +17,8 @@ Plan-on-a-Page turns a detailed project schedule into a clear **one-page managem
 
 ![Preview with the sample project](docs/preview.png)
 
+🎬 **Demo video (51 s):** [docs/PlanOnAPage_Demo.mp4](docs/PlanOnAPage_Demo.mp4) – from the P6 schedule to PowerPoint, Excel and Visio
+
 ## Features
 - Runs entirely in the browser (Edge, Chrome, Firefox): no installation, no server, and no data leaves your computer
 - Group & sort like P6 "Group and Sort", up to 5 levels, by WBS or activity codes
