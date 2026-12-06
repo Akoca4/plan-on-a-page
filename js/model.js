@@ -256,7 +256,7 @@ class Engine {
     const S = this.S; let sh, nm;
     if (kind === 'W') { const w = this.db.wbs.get(id); sh = w.short; nm = w.name; }
     else if (kind === 'C') { const c = this.db.codes.get(id); sh = c.short; nm = c.name; }
-    else return S.LV[g].f === 'WBS' ? '(Projektebene)' : '(ohne Wert: ' + S.LV[g].f + ')';
+    else return S.LV[g].f === 'WBS' ? POAP.t('(Projektebene)') : POAP.t('(ohne Wert: {0})', S.LV[g].f);
     nm = (nm || '').trim(); sh = (sh || '').trim();
     if (!nm || nm.startsWith('(New') || nm.startsWith('(Neu')) nm = sh;
     if (S.ShowId && S.ShowName) return nm === sh ? sh : sh + '  ' + nm;
