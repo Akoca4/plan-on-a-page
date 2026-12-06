@@ -4,6 +4,17 @@
 
 Plan-on-a-Page macht aus einem detaillierten Terminplan eine übersichtliche Management-Zusammenfassung auf einer Seite und gibt sie als **PowerPoint**, **Excel** oder **Visio** aus. Eingelesen werden **Primavera P6 (XER)** und **Microsoft Project (XML)**.
 
+> ### 📤 Export nach PowerPoint, Excel und Visio
+> Die fertige Plan-on-a-Page-Übersicht wird mit einem Klick als echte Office-Datei erstellt und landet im Download-Ordner:
+>
+> | Ausgabe | Datei | Ergebnis |
+> |---|---|---|
+> | **PowerPoint** | `.pptx` | Folie mit Balken, Meilensteinen und Legende als bearbeitbare Formen – direkt für Präsentationen |
+> | **Excel** | `.xlsx` | Balkenplan in Zellen mit Zeitachse, dazu die Blätter „Bänder“ und „Meilensteine“ als Tabellen – zum Weiterbearbeiten, Filtern und Ausdrucken |
+> | **Visio** | `.vsdx` | Diagramm mit bearbeitbaren Formen – für Pläne und Aushänge |
+>
+> Zusätzlich: **PNG**, **SVG** und **PDF** (über „Drucken“). Office oder Visio muss zum Erstellen nicht installiert sein.
+
 ![Vorschau mit dem Beispielprojekt](docs/vorschau.png)
 
 ## Merkmale
@@ -36,12 +47,12 @@ Das Beispielprojekt („Neubau Logistikzentrum Musterstadt“) ist frei erfunden
 ---
 
 ## English
-Plan-on-a-Page turns a detailed schedule into a one-page management summary and exports it to **PowerPoint**, **Excel** or **Visio**. Input: **Primavera P6 (XER)** and **Microsoft Project (XML)**. Everything runs locally in the browser, so no data leaves your computer. The interface and help are available in German, English and Turkish.
+Plan-on-a-Page turns a detailed schedule into a one-page management summary and exports it with one click as a real Office file: **PowerPoint (.pptx)** with editable shapes, **Excel (.xlsx)** with a bar chart in cells plus data tables, or **Visio (.vsdx)** with editable shapes – no Office installation needed. PNG, SVG and PDF are also available. Input: **Primavera P6 (XER)** and **Microsoft Project (XML)**. Everything runs locally in the browser, so no data leaves your computer. The interface and help are available in German, English and Turkish.
 
 **Quick start:** download the ZIP, open `PlanOnAPage.html`, load `Beispiel/Beispielprojekt_Logistikzentrum.xer`, then load the template `Beispiel/Beispiel_Uebersicht.poap` and open tab 5 to export. The sample project is fictitious.
 
 ## Türkçe
-Plan-on-a-Page, ayrıntılı bir iş programından tek sayfalık bir yönetim özeti oluşturur ve bunu **PowerPoint**, **Excel** veya **Visio** olarak dışa aktarır. Girdi: **Primavera P6 (XER)** ve **Microsoft Project (XML)**. Her şey tarayıcıda yerel olarak çalışır, hiçbir veri internete gönderilmez. Arayüz ve yardım Almanca, İngilizce ve Türkçe olarak sunulur.
+Plan-on-a-Page, ayrıntılı bir iş programından tek sayfalık bir yönetim özeti oluşturur ve bunu tek tıkla gerçek bir Office dosyası olarak dışa aktarır: düzenlenebilir şekillerle **PowerPoint (.pptx)**, hücrelerde çubuk planı ve veri tablolarıyla **Excel (.xlsx)** veya düzenlenebilir şekillerle **Visio (.vsdx)**. Bunun için Office kurulu olması gerekmez. PNG, SVG ve PDF de mümkündür. Girdi: **Primavera P6 (XER)** ve **Microsoft Project (XML)**. Her şey tarayıcıda yerel olarak çalışır, hiçbir veri internete gönderilmez. Arayüz ve yardım Almanca, İngilizce ve Türkçe olarak sunulur.
 
 **Hızlı başlangıç:** ZIP dosyasını indirin, `PlanOnAPage.html` dosyasını açın, `Beispiel/Beispielprojekt_Logistikzentrum.xer` dosyasını ve ardından `Beispiel/Beispiel_Uebersicht.poap` şablonunu yükleyin, 5. sekmeden dışa aktarın. Örnek proje tamamen hayalidir.
 
