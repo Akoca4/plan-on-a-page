@@ -47,12 +47,36 @@ Das Beispielprojekt („Neubau Logistikzentrum Musterstadt“) ist frei erfunden
 ---
 
 ## English
-Plan-on-a-Page turns a detailed schedule into a one-page management summary and exports it with one click as a real Office file: **PowerPoint (.pptx)** with editable shapes, **Excel (.xlsx)** with a bar chart in cells plus data tables, or **Visio (.vsdx)** with editable shapes – no Office installation needed. PNG, SVG and PDF are also available. Input: **Primavera P6 (XER)** and **Microsoft Project (XML)**. Everything runs locally in the browser, so no data leaves your computer. The interface and help are available in German, English and Turkish.
+Plan-on-a-Page turns a detailed schedule into a one-page management summary and exports it with one click as a real Office file: **PowerPoint (.pptx)** with editable shapes, **Excel (.xlsx)** with a bar chart in cells plus data tables, or **Visio (.vsdx)** with editable shapes – no Office installation needed. PNG, SVG and PDF are also available.
+
+> ### 📤 Export to PowerPoint, Excel and Visio
+> The finished Plan-on-a-Page summary is created as a real Office file with one click and saved to your Downloads folder:
+>
+> | Output | File | Result |
+> |---|---|---|
+> | **PowerPoint** | `.pptx` | Slide with bars, milestones and legend as editable shapes – ready for presentations |
+> | **Excel** | `.xlsx` | Bar chart in cells with a timeline, plus the sheets "Bänder" (bands) and "Meilensteine" (milestones) as tables – for editing, filtering and printing |
+> | **Visio** | `.vsdx` | Diagram with editable shapes – for plans and posters |
+>
+> Also available: **PNG**, **SVG** and **PDF** (via "Print"). Office or Visio does not need to be installed to create the files.
+ Input: **Primavera P6 (XER)** and **Microsoft Project (XML)**. Everything runs locally in the browser, so no data leaves your computer. The interface and help are available in German, English and Turkish.
 
 **Quick start:** download the ZIP, open `PlanOnAPage.html`, load `Beispiel/Beispielprojekt_Logistikzentrum.xer`, then load the template `Beispiel/Beispiel_Uebersicht.poap` and open tab 5 to export. The sample project is fictitious.
 
 ## Türkçe
-Plan-on-a-Page, ayrıntılı bir iş programından tek sayfalık bir yönetim özeti oluşturur ve bunu tek tıkla gerçek bir Office dosyası olarak dışa aktarır: düzenlenebilir şekillerle **PowerPoint (.pptx)**, hücrelerde çubuk planı ve veri tablolarıyla **Excel (.xlsx)** veya düzenlenebilir şekillerle **Visio (.vsdx)**. Bunun için Office kurulu olması gerekmez. PNG, SVG ve PDF de mümkündür. Girdi: **Primavera P6 (XER)** ve **Microsoft Project (XML)**. Her şey tarayıcıda yerel olarak çalışır, hiçbir veri internete gönderilmez. Arayüz ve yardım Almanca, İngilizce ve Türkçe olarak sunulur.
+Plan-on-a-Page, ayrıntılı bir iş programından tek sayfalık bir yönetim özeti oluşturur ve bunu tek tıkla gerçek bir Office dosyası olarak dışa aktarır: düzenlenebilir şekillerle **PowerPoint (.pptx)**, hücrelerde çubuk planı ve veri tablolarıyla **Excel (.xlsx)** veya düzenlenebilir şekillerle **Visio (.vsdx)**. Bunun için Office kurulu olması gerekmez. PNG, SVG ve PDF de mümkündür.
+
+> ### 📤 PowerPoint, Excel ve Visio'ya aktarım
+> Hazır Plan-on-a-Page özeti tek tıkla gerçek bir Office dosyası olarak oluşturulur ve İndirilenler klasörüne kaydedilir:
+>
+> | Çıktı | Dosya | Sonuç |
+> |---|---|---|
+> | **PowerPoint** | `.pptx` | Çubuklar, kilometre taşları ve açıklama düzenlenebilir şekiller olarak – sunumlar için hazır |
+> | **Excel** | `.xlsx` | Hücrelerde zaman eksenli çubuk planı, ayrıca „Bänder“ (bantlar) ve „Meilensteine“ (kilometre taşları) sayfaları tablo olarak – düzenleme, filtreleme ve yazdırma için |
+> | **Visio** | `.vsdx` | Düzenlenebilir şekillerle diyagram – planlar ve panolar için |
+>
+> Ayrıca: **PNG**, **SVG** ve **PDF** („Yazdır“ ile). Dosyaları oluşturmak için Office veya Visio kurulu olması gerekmez.
+ Girdi: **Primavera P6 (XER)** ve **Microsoft Project (XML)**. Her şey tarayıcıda yerel olarak çalışır, hiçbir veri internete gönderilmez. Arayüz ve yardım Almanca, İngilizce ve Türkçe olarak sunulur.
 
 **Hızlı başlangıç:** ZIP dosyasını indirin, `PlanOnAPage.html` dosyasını açın, `Beispiel/Beispielprojekt_Logistikzentrum.xer` dosyasını ve ardından `Beispiel/Beispiel_Uebersicht.poap` şablonunu yükleyin, 5. sekmeden dışa aktarın. Örnek proje tamamen hayalidir.
 
